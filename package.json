@@ -1,7 +1,7 @@
 {
   "name": "diffsee",
   "version": "0.0.1",
-  "description": "",
+  "description": "Local browser UI for viewing git diffs",
   "type": "module",
   "bin": {
     "diffsee": "dist/cli.js"

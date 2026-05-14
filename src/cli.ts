@@ -33,8 +33,12 @@ export function parseArgs(args: string[]): CliOptions {
     const arg = args[index];
     switch (arg) {
       case "--host":
-        host = readValue(args, index, arg);
-        index += 1;
+        if (args[index + 1] && !args[index + 1].startsWith("--")) {
+          host = args[index + 1];
+          index += 1;
+        } else {
+          host = "0.0.0.0";
+        }
         break;
       case "--port": {
         const value = Number(readValue(args, index, arg));
@@ -63,7 +67,7 @@ export function parseArgs(args: string[]): CliOptions {
         break;
       case "--help":
       case "-h":
-        throw new Error(`Usage: diffsee [--port <number>] [--host <host>] [--open] [--no-open] [--path <dir>] [--staged] [--unstaged]`);
+        throw new Error(`Usage: diffsee [--port <number>] [--host [host]] [--open] [--no-open] [--path <dir>] [--staged] [--unstaged]`);
       default:
         throw new Error(`Unknown argument: ${arg}`);
     }

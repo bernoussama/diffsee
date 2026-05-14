@@ -18,6 +18,7 @@ export type RunningServer = {
 };
 
 const distDir = dirname(fileURLToPath(import.meta.url));
+const preferredAutoPort = 42069;
 
 function sendJson(response: ServerResponse, statusCode: number, body: unknown) {
   response.writeHead(statusCode, { "content-type": "application/json; charset=utf-8" });
@@ -87,13 +88,24 @@ export async function startServer(options: ServerOptions): Promise<RunningServer
     }
   });
 
-  await new Promise<void>((resolveListen, rejectListen) => {
-    server.once("error", rejectListen);
-    server.listen(options.port, options.host, () => {
-      server.off("error", rejectListen);
-      resolveListen();
+  const listen = (port: number) =>
+    new Promise<void>((resolveListen, rejectListen) => {
+      server.once("error", rejectListen);
+      server.listen(port, options.host, () => {
+        server.off("error", rejectListen);
+        resolveListen();
+      });
     });
-  });
+
+  try {
+    await listen(options.port === 0 ? preferredAutoPort : options.port);
+  } catch (error) {
+    const code = error && typeof error === "object" && "code" in error ? error.code : undefined;
+    if (options.port !== 0 || code !== "EADDRINUSE") {
+      throw error;
+    }
+    await listen(0);
+  }
 
   const address = server.address();
   if (!address || typeof address === "string") {

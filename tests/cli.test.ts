@@ -22,6 +22,18 @@ test("parseArgs supports staged-only and no-open flags", () => {
   assert.equal(options.port, 4321);
 });
 
+test("parseArgs exposes the server on the local network with --host", () => {
+  const options = parseArgs(["--host"]);
+
+  assert.equal(options.host, "0.0.0.0");
+});
+
+test("parseArgs accepts an explicit host value", () => {
+  const options = parseArgs(["--host", "localhost"]);
+
+  assert.equal(options.host, "localhost");
+});
+
 test("parseArgs supports unstaged-only mode", () => {
   const options = parseArgs(["--unstaged"]);
 

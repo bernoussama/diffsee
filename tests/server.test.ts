@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { createServer } from "node:http";
 import { test } from "node:test";
 
 import type { RepoStatus } from "../src/git.js";
@@ -36,5 +37,57 @@ test("server exposes html, status, and diff routes", async () => {
     assert.equal(diff.unstagedPatch, "unstaged patch");
   } finally {
     await server.close();
+  }
+});
+
+test("server auto port tries 42069 before a random port", async () => {
+  const server = await startServer({
+    host: "127.0.0.1",
+    port: 0,
+    status,
+    collectDiff: async () => ({
+      mode: "combined",
+      repoRoot: "/tmp/repo",
+      branch: "main",
+      stagedPatch: "",
+      unstagedPatch: ""
+    })
+  });
+
+  try {
+    assert.equal(server.url, "http://127.0.0.1:42069");
+  } finally {
+    await server.close();
+  }
+});
+
+test("server auto port falls back when 42069 is unavailable", async () => {
+  const blocker = createServer();
+  await new Promise<void>((resolve, reject) => {
+    blocker.once("error", reject);
+    blocker.listen(42069, "127.0.0.1", () => {
+      blocker.off("error", reject);
+      resolve();
+    });
+  });
+
+  const server = await startServer({
+    host: "127.0.0.1",
+    port: 0,
+    status,
+    collectDiff: async () => ({
+      mode: "combined",
+      repoRoot: "/tmp/repo",
+      branch: "main",
+      stagedPatch: "",
+      unstagedPatch: ""
+    })
+  });
+
+  try {
+    assert.notEqual(server.url, "http://127.0.0.1:42069");
+  } finally {
+    await server.close();
+    await new Promise<void>((resolve, reject) => blocker.close((error) => (error ? reject(error) : resolve())));
   }
 });

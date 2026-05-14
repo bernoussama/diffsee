@@ -64,7 +64,7 @@ function styles() {
     .section { overflow: hidden; background: var(--panel-strong); }
     .section + .section { border-top: 1px solid var(--border); }
     .section h2 { margin: 0; padding: 13px 17px; border-bottom: 1px solid var(--border-soft); color: var(--muted-strong); background: var(--panel-strong); font: 600 13px/16px Geist, ui-sans-serif, system-ui, sans-serif; }
-    .diff { overflow: auto; background: var(--panel-strong); }
+    .diff { overflow: auto; background: var(--panel-strong); border-top: 1px solid var(--border-soft); }
     .empty, .error { border: 1px solid var(--border); border-radius: 7px; padding: 24px; background: var(--panel-strong); color: var(--muted); font: 400 17px/24px Geist, ui-sans-serif, system-ui, sans-serif; }
     .error { border-color: var(--danger); background: var(--danger-soft); color: var(--danger-text); white-space: pre-wrap; }
     @media (max-width: 760px) { .shell { padding: 14px 10px 0; } .shell-grid { padding-top: 28px; } .workspace-header { grid-template-columns: 1fr; align-items: start; } .workspace-actions { padding-bottom: 0; } .editor-toolbar { margin-left: 38%; } }

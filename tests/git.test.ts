@@ -28,7 +28,7 @@ async function withRepo(run: (repo: string) => Promise<void>) {
     await writeFile(join(repo, "file.txt"), "one\nstaged\nunstaged\n");
     await run(repo);
   } finally {
-    await rm(repo, { recursive: true, force: true });
+    await rm(repo, { recursive: true, force: true, maxRetries: 3, retryDelay: 100 });
   }
 }
 

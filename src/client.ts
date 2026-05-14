@@ -109,7 +109,6 @@ function renderChrome(diff: DiffResponse) {
             </div>
           </header>
           <div class="editor" aria-label="Diff editor">
-            <div class="editor-toolbar" aria-hidden="true"></div>
             <div id="content"></div>
           </div>
         </section>

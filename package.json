@@ -15,9 +15,12 @@
     "typecheck": "tsc --noEmit",
     "smoke": "pnpm build && node --check dist/cli.js"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
+  "keywords": [
+    "diff",
+    "cli"
+  ],
+  "author": "Oussama Bernou",
+  "license": "MIT",
   "packageManager": "pnpm@10.27.0",
   "dependencies": {
     "@pierre/diffs": "^1.1.22"

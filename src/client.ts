@@ -52,7 +52,7 @@ function styles() {
     .theme-toggle { display: inline-grid; grid-template-columns: 1fr 1fr; overflow: hidden; margin-bottom: 14px; border: 1px solid var(--border); border-radius: 10px; background: var(--panel-soft); color: var(--muted); }
     .theme-option { min-width: 80px; border: 0; padding: 8px 13px; background: transparent; color: inherit; font: 600 14px/1 Geist, ui-sans-serif, system-ui, sans-serif; cursor: pointer; }
     .theme-option-active { background: var(--button); color: var(--text); border-radius: 8px; }
-    .workspace-card { overflow: hidden; border: 1px solid var(--border); border-radius: 7px 7px 0 0; background: var(--panel); }
+    .workspace-card { overflow: hidden; border: 1px solid var(--border); border-radius: 7px 7px; background: var(--panel); }
     .workspace-header { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 16px; min-height: 80px; padding: 0 16px 13px; border-bottom: 1px solid var(--border-soft); }
     .workspace-title { display: inline-block; min-width: min(470px, 100%); margin: 0 0 8px; padding: 9px 17px;  color: var(--text); font: 500 19px/1.2 "JetBrains Mono", ui-monospace, monospace; }
     .workspace-summary { color: var(--muted); font-size: 14px; font-weight: 600; }

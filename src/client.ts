@@ -20,8 +20,6 @@ const themes = [
 ] as const;
 type Theme = (typeof themes)[number]["id"];
 
-let presentation: "stacked" | "tabbed" = "stacked";
-let activeTab: "staged" | "unstaged" = "staged";
 let activeTheme: Theme = readTheme();
 
 function isTheme(value: string | null): value is Theme {
@@ -43,25 +41,33 @@ setTheme(activeTheme);
 
 function styles() {
   return `<style>
-    :root, :root[data-theme="pierre-dark"] { color-scheme: dark; --page: #0f1115; --text: #eef2f7; --muted: #9aa4b2; --panel: #151922; --panel-strong: #0b0e13; --border: #29303b; --button: #171b22; --button-border: #303744; --accent: #3156d4; --accent-text: #ffffff; --danger: #7f1d1d; --danger-text: #fecaca; }
-    :root[data-theme="pierre-light"] { color-scheme: light; --page: #f5f1ea; --text: #201a14; --muted: #776c60; --panel: #fffaf0; --panel-strong: #eee6d5; --border: #d8cab5; --button: #fbf3e6; --button-border: #c9b79d; --accent: #3156d4; --accent-text: #ffffff; --danger: #b91c1c; --danger-text: #7f1d1d; }
-    body { background: var(--page); color: var(--text); }
-    .shell { padding: 24px; }
-    .header { display: flex; justify-content: space-between; gap: 16px; align-items: center; margin-bottom: 20px; }
-    .title { margin: 0; font-size: 20px; }
-    .meta { color: var(--muted); font-size: 13px; margin-top: 4px; }
-    .actions { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
-    .button, .theme-select { border: 1px solid var(--button-border); background: var(--button); color: var(--text); border-radius: 8px; padding: 8px 12px; }
-    .button { cursor: pointer; }
-    .button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-text); }
-    .theme-select { cursor: pointer; }
-    .section { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; margin-bottom: 16px; overflow: hidden; }
-    .section h2 { margin: 0; padding: 12px 16px; font-size: 15px; border-bottom: 1px solid var(--border); }
+    :root { color-scheme: dark; --page: #050505; --text: #eeeeee; --muted: #a5a5a5; --muted-strong: #cfcfcf; --panel: #181818; --panel-strong: #020202; --panel-soft: #242424; --border: #2a2a2a; --border-soft: #1f1f1f; --active: #2698ff; --button: #101010; --danger: #ff4d5a; --danger-soft: rgba(255, 77, 90, 0.24); --danger-text: #ffd0d0; }
+    :root[data-theme="pierre-light"] { color-scheme: light; --page: #f8f8f6; --text: #161616; --muted: #656565; --muted-strong: #343434; --panel: #ffffff; --panel-strong: #fbfaf8; --panel-soft: #eeeeeb; --border: #d8d8d2; --border-soft: #e9e7e1; --active: #0969da; --button: #f2f2ee; --danger: #c01c28; --danger-soft: rgba(192, 28, 40, 0.12); --danger-text: #8a121b; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--page); color: var(--text); font-family: Geist, ui-sans-serif, system-ui, sans-serif; }
+    .shell { min-height: 100vh; padding: 22px 24px 0; }
+    .shell-grid { max-width: 1200px; margin: 0 auto; border-top: 1px solid var(--border-soft); padding-top: 50px; }
+    .app-divider { height: 1px; background: var(--border-soft); }
+    .theme-select { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+    .theme-toggle { display: inline-grid; grid-template-columns: 1fr 1fr; overflow: hidden; margin-bottom: 14px; border: 1px solid var(--border); border-radius: 10px; background: var(--panel-soft); color: var(--muted); }
+    .theme-option { min-width: 80px; border: 0; padding: 8px 13px; background: transparent; color: inherit; font: 600 14px/1 Geist, ui-sans-serif, system-ui, sans-serif; cursor: pointer; }
+    .theme-option-active { background: var(--button); color: var(--text); border-radius: 8px; }
+    .workspace-card { overflow: hidden; border: 1px solid var(--border); border-radius: 7px 7px 0 0; background: var(--panel); }
+    .workspace-header { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 16px; min-height: 80px; padding: 0 16px 13px; border-bottom: 1px solid var(--border-soft); }
+    .workspace-title { display: inline-block; min-width: min(470px, 100%); margin: 0 0 8px; padding: 9px 17px;  color: var(--text); font: 500 19px/1.2 "JetBrains Mono", ui-monospace, monospace; }
+    .workspace-summary { color: var(--muted); font-size: 14px; font-weight: 600; }
+    .workspace-actions { display: flex; align-items: center; gap: 12px; padding-bottom: 4px; }
+    .button { min-height: 39px; min-width: 132px; border: 1px solid transparent; border-radius: 9px; background: var(--button); color: var(--text); font: 700 14px/1 Geist, ui-sans-serif, system-ui, sans-serif; cursor: pointer; }
+    .button:focus-visible, .theme-option:focus-visible { outline: 2px solid var(--active); outline-offset: 2px; }
+    .editor { overflow: hidden; background: var(--panel-strong); }
+    .editor-toolbar { height: 0; width: 130px; margin-left: 345px; border-top: 2px solid var(--active); }
+    .section { overflow: hidden; background: var(--panel-strong); }
+    .section + .section { border-top: 1px solid var(--border); }
+    .section h2 { margin: 0; padding: 13px 17px; border-bottom: 1px solid var(--border-soft); color: var(--muted-strong); background: var(--panel-strong); font: 600 13px/16px Geist, ui-sans-serif, system-ui, sans-serif; }
     .diff { overflow: auto; background: var(--panel-strong); }
-    .empty, .error { border: 1px solid var(--border); border-radius: 12px; padding: 24px; background: var(--panel); color: var(--text); }
-    .error { border-color: var(--danger); color: var(--danger-text); white-space: pre-wrap; }
-    .tabs { display: flex; gap: 8px; margin-bottom: 16px; }
-    @media (max-width: 640px) { .header { align-items: flex-start; flex-direction: column; } .actions { justify-content: flex-start; } }
+    .empty, .error { border: 1px solid var(--border); border-radius: 7px; padding: 24px; background: var(--panel-strong); color: var(--muted); font: 400 17px/24px Geist, ui-sans-serif, system-ui, sans-serif; }
+    .error { border-color: var(--danger); background: var(--danger-soft); color: var(--danger-text); white-space: pre-wrap; }
+    @media (max-width: 760px) { .shell { padding: 14px 10px 0; } .shell-grid { padding-top: 28px; } .workspace-header { grid-template-columns: 1fr; align-items: start; } .workspace-actions { padding-bottom: 0; } .editor-toolbar { margin-left: 38%; } }
   </style>`;
 }
 
@@ -78,42 +84,55 @@ async function fetchDiff() {
   return response.json() as Promise<DiffResponse>;
 }
 
+function changeSummary(diff: DiffResponse) {
+  const patches = [diff.stagedPatch, diff.unstagedPatch].filter((patch) => patch.trim().length > 0);
+  const changes = patches.reduce((total, patch) => total + (patch.match(/^@@ /gm)?.length ?? 0), 0);
+  const files = patches.reduce((total, patch) => total + (patch.match(/^diff --git /gm)?.length ?? 0), 0);
+  return `${changes} ${changes === 1 ? "change" : "changes"} in ${files} ${files === 1 ? "file" : "files"}`;
+}
+
 function renderChrome(diff: DiffResponse) {
-  const repoName = diff.repoRoot.split(/[\\/]/).filter(Boolean).at(-1) ?? diff.repoRoot;
   const themeOptions = themes.map((theme) => `<option value="${theme.id}"${theme.id === activeTheme ? " selected" : ""}>${theme.label}</option>`).join("");
+  const themeToggle = themes
+    .map((theme) => `<button class="theme-option${theme.id === activeTheme ? " theme-option-active" : ""}" data-action="theme" data-theme="${theme.id}" type="button" aria-pressed="${theme.id === activeTheme}">${theme.type === "light" ? "Light" : "Dark"}</button>`)
+    .join("");
   root.innerHTML = `${styles()}
     <main class="shell">
-      <header class="header">
-        <div>
-          <h1 class="title">${escapeHtml(repoName)}</h1>
-          <div class="meta">${escapeHtml(diff.branch ?? "detached HEAD")} · ${escapeHtml(diff.mode)}</div>
-        </div>
-        <div class="actions">
-          <select class="theme-select" data-action="theme" aria-label="Theme">${themeOptions}</select>
-          <button class="button" data-action="stacked" aria-pressed="${presentation === "stacked"}">Stacked</button>
-          <button class="button" data-action="tabbed" aria-pressed="${presentation === "tabbed"}">Tabbed</button>
-          <button class="button" data-action="refresh">Refresh</button>
-        </div>
-      </header>
-      <div id="content"></div>
+      <div class="shell-grid">
+        <select class="theme-select" data-action="theme" aria-label="Theme">${themeOptions}</select>
+        <div class="theme-toggle" aria-label="Theme">${themeToggle}</div>
+        <section class="workspace-card" aria-label="Diff workspace">
+          <header class="workspace-header">
+            <div>
+              <h1 class="workspace-title">${escapeHtml(diff.repoRoot)}</h1>
+              <div class="workspace-summary">${changeSummary(diff)}</div>
+            </div>
+          </header>
+          <div class="editor" aria-label="Diff editor">
+            <div class="editor-toolbar" aria-hidden="true"></div>
+            <div id="content"></div>
+          </div>
+        </section>
+      </div>
     </main>`;
 
-  root.querySelector<HTMLSelectElement>('[data-action="theme"]')?.addEventListener("change", (event) => {
+  root.querySelector<HTMLSelectElement>(".theme-select")?.addEventListener("change", (event) => {
     const value = (event.currentTarget as HTMLSelectElement | null)?.value;
     if (value && isTheme(value)) {
       setTheme(value);
       void render();
     }
   });
+  root.querySelectorAll<HTMLButtonElement>('[data-action="theme"]').forEach((button) => {
+    button.addEventListener("click", () => {
+      const value = button.dataset.theme;
+      if (value && isTheme(value)) {
+        setTheme(value);
+        void render();
+      }
+    });
+  });
   root.querySelector('[data-action="refresh"]')?.addEventListener("click", () => void render());
-  root.querySelector('[data-action="stacked"]')?.addEventListener("click", () => {
-    presentation = "stacked";
-    void render();
-  });
-  root.querySelector('[data-action="tabbed"]')?.addEventListener("click", () => {
-    presentation = "tabbed";
-    void render();
-  });
 }
 
 function patchSections(diff: DiffResponse) {
@@ -154,25 +173,7 @@ async function render() {
       return;
     }
 
-    const visibleSections = presentation === "stacked" ? sections : sections.filter((section) => section.id === activeTab || !sections.some((candidate) => candidate.id === activeTab));
-    if (presentation === "tabbed") {
-      const tabs = document.createElement("div");
-      tabs.className = "tabs";
-      for (const section of sections) {
-        const button = document.createElement("button");
-        button.className = "button";
-        button.textContent = section.label;
-        button.setAttribute("aria-pressed", String(section.id === activeTab));
-        button.addEventListener("click", () => {
-          activeTab = section.id;
-          void render();
-        });
-        tabs.append(button);
-      }
-      content.append(tabs);
-    }
-
-    for (const section of visibleSections) {
+    for (const section of sections) {
       const wrapper = document.createElement("section");
       wrapper.className = "section";
       wrapper.innerHTML = `<h2>${section.label}</h2>`;

@@ -4,6 +4,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 import type { DiffResponse, RepoStatus } from "./git.js";
+import { defaultTheme, isTheme, renderApp, renderDiffPage, styles, escapeHtml } from "./view.js";
 
 export type ServerOptions = {
   host: string;
@@ -30,24 +31,24 @@ function sendText(response: ServerResponse, statusCode: number, body: string, co
   response.end(body);
 }
 
-function htmlShell() {
+async function htmlShell(diff: DiffResponse, theme: string | null) {
+  const rendered = await renderDiffPage(diff, isTheme(theme) ? theme : defaultTheme());
   return `<!doctype html>
-<html lang="en">
+<html lang="en" data-theme="${rendered.theme}">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>diffsee</title>
-    <style>
-      body { margin: 0; font-family: ui-sans-serif, system-ui, sans-serif; background: #0f1115; color: #eef2f7; }
-      button { font: inherit; }
-      #app { min-height: 100vh; }
-    </style>
   </head>
   <body>
-    <div id="app"></div>
+    <div id="app">${renderApp(rendered)}</div>
     <script type="module" src="/client.js"></script>
   </body>
 </html>`;
+}
+
+function parseThemeHeader(header: string | undefined) {
+  return header?.match(/(?:^|;\s*)diffsee-theme=([^;]+)/)?.[1] ?? null;
 }
 
 export async function startServer(options: ServerOptions): Promise<RunningServer> {
@@ -61,7 +62,7 @@ export async function startServer(options: ServerOptions): Promise<RunningServer
       }
 
       if (url.pathname === "/") {
-        sendText(response, 200, htmlShell(), "text/html; charset=utf-8");
+        sendText(response, 200, await htmlShell(await options.collectDiff(), parseThemeHeader(request.headers.cookie)), "text/html; charset=utf-8");
         return;
       }
 
@@ -77,13 +78,19 @@ export async function startServer(options: ServerOptions): Promise<RunningServer
       }
 
       if (url.pathname === "/api/diff") {
-        sendJson(response, 200, await options.collectDiff());
+        const requestedTheme = url.searchParams.get("theme");
+        const theme = isTheme(requestedTheme) ? requestedTheme : defaultTheme();
+        sendJson(response, 200, await renderDiffPage(await options.collectDiff(), theme));
         return;
       }
 
       sendJson(response, 404, { error: "Not found" });
     } catch (error) {
       const message = error instanceof Error ? error.message : String(error);
+      if (url.pathname === "/") {
+        sendText(response, 500, `<!doctype html><html lang="en"><body><div id="app">${styles()}<main class="shell"><div class="error">${escapeHtml(message)}</div></main></div></body></html>`, "text/html; charset=utf-8");
+        return;
+      }
       sendJson(response, 500, { error: message });
     }
   });

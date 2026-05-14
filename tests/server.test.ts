@@ -11,6 +11,15 @@ const status: RepoStatus = {
   mode: "combined"
 };
 
+const patch = `diff --git a/example.ts b/example.ts
+index 7898192..6178079 100644
+--- a/example.ts
++++ b/example.ts
+@@ -1 +1 @@
+-const value = 1;
++const value = 2;
+`;
+
 test("server exposes html, status, and diff routes", async () => {
   const server = await startServer({
     host: "127.0.0.1",
@@ -20,8 +29,8 @@ test("server exposes html, status, and diff routes", async () => {
       mode: "combined",
       repoRoot: "/tmp/repo",
       branch: "main",
-      stagedPatch: "staged patch",
-      unstagedPatch: "unstaged patch"
+      stagedPatch: patch,
+      unstagedPatch: ""
     })
   });
 
@@ -31,10 +40,13 @@ test("server exposes html, status, and diff routes", async () => {
     const diff = await fetch(`${server.url}/api/diff`).then((response) => response.json());
 
     assert.equal(html.status, 200);
-    assert.match(await html.text(), /<div id="app"><\/div>/);
+    const htmlText = await html.text();
+    assert.match(htmlText, /data-diffsee-preload="staged-0"/);
+    assert.match(htmlText, /<template shadowrootmode="open">/);
     assert.deepEqual(apiStatus, status);
-    assert.equal(diff.stagedPatch, "staged patch");
-    assert.equal(diff.unstagedPatch, "unstaged patch");
+    assert.equal(diff.diff.stagedPatch, patch);
+    assert.equal(diff.diff.unstagedPatch, "");
+    assert.equal(diff.sections[0].blocks.length, 1);
   } finally {
     await server.close();
   }

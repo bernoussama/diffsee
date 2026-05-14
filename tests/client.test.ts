@@ -3,8 +3,8 @@ import { readFile } from "node:fs/promises";
 import { test } from "node:test";
 
 test("container styles keep content within bounds", async () => {
-  const clientSource = await readFile(new URL("../src/client.ts", import.meta.url), "utf8");
-  const containerRule = clientSource.match(/\.container \{ (?<rule>[^}]+) \}/)?.groups?.rule ?? "";
+  const viewSource = await readFile(new URL("../src/view.ts", import.meta.url), "utf8");
+  const containerRule = viewSource.match(/\.container \{ (?<rule>[^}]+) \}/)?.groups?.rule ?? "";
 
   assert.match(containerRule, /width: 100%/);
   assert.match(containerRule, /max-width: 1200px/);

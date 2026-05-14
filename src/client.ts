@@ -46,6 +46,7 @@ function styles() {
     * { box-sizing: border-box; }
     body { margin: 0; background: var(--page); color: var(--text); font-family: Geist, ui-sans-serif, system-ui, sans-serif; }
     .shell { min-height: 100vh; padding: 22px 24px 0; }
+    .container { width: 100%; max-width: 1200px; min-width: 0; margin: 0 auto; overflow: hidden; overflow-wrap: anywhere; }
     .shell-grid { max-width: 1200px; margin: 0 auto; border-top: 1px solid var(--border-soft); padding-top: 50px; }
     .app-divider { height: 1px; background: var(--border-soft); }
     .theme-select { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
@@ -53,8 +54,8 @@ function styles() {
     .theme-option { min-width: 80px; border: 0; padding: 8px 13px; background: transparent; color: inherit; font: 600 14px/1 Geist, ui-sans-serif, system-ui, sans-serif; cursor: pointer; }
     .theme-option-active { background: var(--button); color: var(--text); border-radius: 8px; }
     .workspace-card { overflow: hidden; border: 1px solid var(--border); border-radius: 7px 7px; background: var(--panel); }
-    .workspace-header { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 16px; min-height: 80px; padding: 0 16px 13px; border-bottom: 1px solid var(--border-soft); }
-    .workspace-title { display: inline-block; min-width: min(470px, 100%); margin: 0 0 8px; padding: 9px 17px;  color: var(--text); font: 500 19px/1.2 "JetBrains Mono", ui-monospace, monospace; }
+    .workspace-header { display: grid; grid-template-columns: minmax(1fr, 0) auto; align-items: end; gap: 16px; min-height: 80px; padding: 10px; border-bottom: 1px solid var(--border-soft); }
+    .workspace-title { display: inline-block; min-width: min(470px, 100%); margin: 0;  color: var(--text); font: 500 19px/1.2 "JetBrains Mono", ui-monospace, monospace; }
     .workspace-summary { color: var(--muted); font-size: 14px; font-weight: 600; }
     .workspace-actions { display: flex; align-items: center; gap: 12px; padding-bottom: 4px; }
     .button { min-height: 39px; min-width: 132px; border: 1px solid transparent; border-radius: 9px; background: var(--button); color: var(--text); font: 700 14px/1 Geist, ui-sans-serif, system-ui, sans-serif; cursor: pointer; }
@@ -98,15 +99,16 @@ function renderChrome(diff: DiffResponse) {
     .join("");
   root.innerHTML = `${styles()}
     <main class="shell">
+    <div class="container">
+    <h1>Diffsee</h1>
+    </div>
       <div class="shell-grid">
         <select class="theme-select" data-action="theme" aria-label="Theme">${themeOptions}</select>
         <div class="theme-toggle" aria-label="Theme">${themeToggle}</div>
         <section class="workspace-card" aria-label="Diff workspace">
           <header class="workspace-header">
-            <div>
               <h1 class="workspace-title">${escapeHtml(diff.repoRoot)}</h1>
               <div class="workspace-summary">${changeSummary(diff)}</div>
-            </div>
           </header>
           <div class="editor" aria-label="Diff editor">
             <div id="content"></div>

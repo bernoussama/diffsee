@@ -45,7 +45,7 @@ function styles() {
     :root[data-theme="pierre-light"] { color-scheme: light; --page: #f8f8f6; --text: #161616; --muted: #656565; --muted-strong: #343434; --panel: #ffffff; --panel-strong: #fbfaf8; --panel-soft: #eeeeeb; --border: #d8d8d2; --border-soft: #e9e7e1; --active: #0969da; --button: #f2f2ee; --danger: #c01c28; --danger-soft: rgba(192, 28, 40, 0.12); --danger-text: #8a121b; }
     * { box-sizing: border-box; }
     body { margin: 0; background: var(--page); color: var(--text); font-family: Geist, ui-sans-serif, system-ui, sans-serif; }
-    .shell { min-height: 100vh; padding: 22px 24px 0; }
+    .shell { min-height: 100vh; padding: 22px 24px; }
     .container { width: 100%; max-width: 1200px; min-width: 0; margin: 0 auto; overflow: hidden; overflow-wrap: anywhere; }
     .shell-grid { max-width: 1200px; margin: 0 auto; border-top: 1px solid var(--border-soft); padding-top: 50px; }
     .app-divider { height: 1px; background: var(--border-soft); }

@@ -46,7 +46,7 @@ export function styles() {
     #app { min-height: 100vh; }
     .shell { min-height: 100vh; padding: 22px 24px; }
     .container { width: 100%; max-width: 100%; min-width: 0; margin: 0 auto; overflow: hidden; overflow-wrap: anywhere; }
-    .shell-grid { max-width: 1200px; margin: 0 auto; border-top: 1px solid var(--border-soft); padding-top: 50px; }
+    .shell-grid { max-width: 100%; margin: 0 auto; border-top: 1px solid var(--border-soft); padding-top: 50px; }
     .app-divider { height: 1px; background: var(--border-soft); }
     .theme-select { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
     .theme-toggle { display: inline-grid; grid-template-columns: 1fr 1fr; overflow: hidden; margin-bottom: 14px; border: 1px solid var(--border); border-radius: 10px; background: var(--panel-soft); color: var(--muted); }

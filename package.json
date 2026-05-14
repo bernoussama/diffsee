@@ -1,6 +1,6 @@
 {
   "name": "diffsee",
-  "version": "0.0.6",
+  "version": "0.0.7",
   "description": "Local browser UI for viewing git diffs",
   "type": "module",
   "bin": {

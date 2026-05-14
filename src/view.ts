@@ -123,16 +123,16 @@ export function renderApp(page: RenderedDiffPage) {
 
   return `<main class="${shellClass}" data-view-mode="${page.viewMode}">
       <div class="h-12 px-6 py-2 flex items-center justify-between self-stretch bg-background-base border-b border-(--border-soft)">
-        <h1 class="text-2xl">Diffsee</h1>
-<div>
-        <select class="absolute h-px w-px overflow-hidden [clip:rect(0_0_0_0)]" data-action="theme-select" aria-label="Theme">${themeOptions}</select>
-        <div class=" inline-grid grid-cols-2 overflow-hidden rounded-[10px] border border-(--border) bg-(--panel-soft) text-(--muted)" aria-label="Theme">${themeToggle}</div>
-</div>
+        <h1 class="text-xl font-bold">Diffsee</h1>
+        <div>
+          <select class="absolute h-px w-px overflow-hidden [clip:rect(0_0_0_0)]" data-action="theme-select" aria-label="Theme">${themeOptions}</select>
+          <div class=" inline-grid grid-cols-2 overflow-hidden rounded-[10px] border border-(--border) bg-(--panel-soft) text-(--muted)" aria-label="Theme">${themeToggle}</div>
+        </div>
       </div>
       <div class="pb-6 px-6 max-w-full border-t border-(--border-soft) pt-12.5 max-[760px]:pt-7">
         <section class="overflow-hidden rounded-[7px] border border-(--border) bg-(--panel)" aria-label="Diff workspace">
-          <header class="min-h-20 px-6 flex items-center justify-between gap-4 max-[760px]:items-start max-[760px]:flex-col max-[760px]:py-4">
-            <h1 class="m-0 inline-block min-w-[min(470px,100%)] font-mono text-[19px] leading-[1.2] font-medium text-(--text)">${escapeHtml(page.diff.repoRoot)}</h1>
+          <header class="min-h-10 py-2 px-6 flex items-center justify-between gap-4 max-[760px]:items-start max-[760px]:flex-col max-[760px]:py-4">
+            <h1 class="m-0 inline-block min-w-[min(470px,100%)] font-mono text-md leading-[1.2] font-medium text-(--text)">${escapeHtml(page.diff.repoRoot)}</h1>
             <div class="flex items-center gap-4 max-[760px]:w-full max-[760px]:justify-between">
               <div class="text-sm font-semibold text-(--muted)">${changeSummary(page.diff)}</div>
               <div class="inline-grid grid-cols-2 overflow-hidden rounded-[10px] border border-(--border) bg-(--panel-soft) text-(--muted)" aria-label="Diff view">${viewModeToggle}</div>

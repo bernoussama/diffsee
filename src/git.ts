@@ -81,8 +81,8 @@ export async function getRepoStatus(path: string, mode: DiffMode): Promise<RepoS
 
 export async function collectDiff(status: RepoStatus, mode: DiffMode = status.mode): Promise<DiffResponse> {
   const [stagedPatch, trackedUnstagedPatch, untrackedPatch] = await Promise.all([
-    mode === "combined" || mode === "staged" ? runGit(status.repoRoot, ["diff", "--cached", "--binary"]) : "",
-    mode === "combined" || mode === "unstaged" ? runGit(status.repoRoot, ["diff", "--binary"]) : "",
+    mode === "combined" || mode === "staged" ? runGit(status.repoRoot, ["diff", "--cached", "--binary", "--src-prefix=a/", "--dst-prefix=b/"]) : "",
+    mode === "combined" || mode === "unstaged" ? runGit(status.repoRoot, ["diff", "--binary", "--src-prefix=a/", "--dst-prefix=b/"]) : "",
     mode === "combined" || mode === "unstaged" ? collectUntrackedDiff(status.repoRoot) : ""
   ]);
   const unstagedPatch = [trackedUnstagedPatch, untrackedPatch].filter((patch) => patch.length > 0).join("\n");

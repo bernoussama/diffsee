@@ -14,24 +14,54 @@ if (!app) {
 }
 const root = app;
 
+const themes = [
+  { id: "pierre-dark", label: "Pierre Dark", type: "dark" },
+  { id: "pierre-light", label: "Pierre Light", type: "light" }
+] as const;
+type Theme = (typeof themes)[number]["id"];
+
 let presentation: "stacked" | "tabbed" = "stacked";
 let activeTab: "staged" | "unstaged" = "staged";
+let activeTheme: Theme = readTheme();
+
+function isTheme(value: string | null): value is Theme {
+  return themes.some((theme) => theme.id === value);
+}
+
+function readTheme(): Theme {
+  const storedTheme = localStorage.getItem("diffsee-theme");
+  return isTheme(storedTheme) ? storedTheme : "pierre-dark";
+}
+
+function setTheme(theme: Theme) {
+  activeTheme = theme;
+  document.documentElement.dataset.theme = theme;
+  localStorage.setItem("diffsee-theme", theme);
+}
+
+setTheme(activeTheme);
 
 function styles() {
   return `<style>
+    :root, :root[data-theme="pierre-dark"] { color-scheme: dark; --page: #0f1115; --text: #eef2f7; --muted: #9aa4b2; --panel: #151922; --panel-strong: #0b0e13; --border: #29303b; --button: #171b22; --button-border: #303744; --accent: #3156d4; --accent-text: #ffffff; --danger: #7f1d1d; --danger-text: #fecaca; }
+    :root[data-theme="pierre-light"] { color-scheme: light; --page: #f5f1ea; --text: #201a14; --muted: #776c60; --panel: #fffaf0; --panel-strong: #eee6d5; --border: #d8cab5; --button: #fbf3e6; --button-border: #c9b79d; --accent: #3156d4; --accent-text: #ffffff; --danger: #b91c1c; --danger-text: #7f1d1d; }
+    body { background: var(--page); color: var(--text); }
     .shell { padding: 24px; }
     .header { display: flex; justify-content: space-between; gap: 16px; align-items: center; margin-bottom: 20px; }
     .title { margin: 0; font-size: 20px; }
-    .meta { color: #9aa4b2; font-size: 13px; margin-top: 4px; }
-    .actions { display: flex; gap: 8px; }
-    .button { border: 1px solid #303744; background: #171b22; color: #eef2f7; border-radius: 8px; padding: 8px 12px; cursor: pointer; }
-    .button[aria-pressed="true"] { background: #3156d4; border-color: #3156d4; }
-    .section { background: #151922; border: 1px solid #29303b; border-radius: 12px; margin-bottom: 16px; overflow: hidden; }
-    .section h2 { margin: 0; padding: 12px 16px; font-size: 15px; border-bottom: 1px solid #29303b; }
-    .diff { overflow: auto; background: #0b0e13; }
-    .empty, .error { border: 1px solid #29303b; border-radius: 12px; padding: 24px; background: #151922; color: #cbd5e1; }
-    .error { border-color: #7f1d1d; color: #fecaca; white-space: pre-wrap; }
+    .meta { color: var(--muted); font-size: 13px; margin-top: 4px; }
+    .actions { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+    .button, .theme-select { border: 1px solid var(--button-border); background: var(--button); color: var(--text); border-radius: 8px; padding: 8px 12px; }
+    .button { cursor: pointer; }
+    .button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-text); }
+    .theme-select { cursor: pointer; }
+    .section { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; margin-bottom: 16px; overflow: hidden; }
+    .section h2 { margin: 0; padding: 12px 16px; font-size: 15px; border-bottom: 1px solid var(--border); }
+    .diff { overflow: auto; background: var(--panel-strong); }
+    .empty, .error { border: 1px solid var(--border); border-radius: 12px; padding: 24px; background: var(--panel); color: var(--text); }
+    .error { border-color: var(--danger); color: var(--danger-text); white-space: pre-wrap; }
     .tabs { display: flex; gap: 8px; margin-bottom: 16px; }
+    @media (max-width: 640px) { .header { align-items: flex-start; flex-direction: column; } .actions { justify-content: flex-start; } }
   </style>`;
 }
 
@@ -50,6 +80,7 @@ async function fetchDiff() {
 
 function renderChrome(diff: DiffResponse) {
   const repoName = diff.repoRoot.split(/[\\/]/).filter(Boolean).at(-1) ?? diff.repoRoot;
+  const themeOptions = themes.map((theme) => `<option value="${theme.id}"${theme.id === activeTheme ? " selected" : ""}>${theme.label}</option>`).join("");
   root.innerHTML = `${styles()}
     <main class="shell">
       <header class="header">
@@ -58,6 +89,7 @@ function renderChrome(diff: DiffResponse) {
           <div class="meta">${escapeHtml(diff.branch ?? "detached HEAD")} · ${escapeHtml(diff.mode)}</div>
         </div>
         <div class="actions">
+          <select class="theme-select" data-action="theme" aria-label="Theme">${themeOptions}</select>
           <button class="button" data-action="stacked" aria-pressed="${presentation === "stacked"}">Stacked</button>
           <button class="button" data-action="tabbed" aria-pressed="${presentation === "tabbed"}">Tabbed</button>
           <button class="button" data-action="refresh">Refresh</button>
@@ -66,6 +98,13 @@ function renderChrome(diff: DiffResponse) {
       <div id="content"></div>
     </main>`;
 
+  root.querySelector<HTMLSelectElement>('[data-action="theme"]')?.addEventListener("change", (event) => {
+    const value = (event.currentTarget as HTMLSelectElement | null)?.value;
+    if (value && isTheme(value)) {
+      setTheme(value);
+      void render();
+    }
+  });
   root.querySelector('[data-action="refresh"]')?.addEventListener("click", () => void render());
   root.querySelector('[data-action="stacked"]')?.addEventListener("click", () => {
     presentation = "stacked";
@@ -85,12 +124,13 @@ function patchSections(diff: DiffResponse) {
 }
 
 function renderPatch(container: HTMLElement, patch: string, prefix: string) {
+  const theme = themes.find((candidate) => candidate.id === activeTheme) ?? themes[0];
   const patches = parsePatchFiles(patch, prefix, true);
   for (const fileDiff of patches.flatMap((parsedPatch) => parsedPatch.files)) {
     const mount = document.createElement("div");
     mount.className = "diff";
     container.append(mount);
-    new FileDiff({ diffStyle: "unified" }).render({ fileDiff, fileContainer: mount });
+    new FileDiff({ diffStyle: "unified", theme: theme.id, themeType: theme.type }).render({ fileDiff, fileContainer: mount });
     const shadowRoot = mount.shadowRoot;
     if (shadowRoot) {
       const style = document.createElement("style");

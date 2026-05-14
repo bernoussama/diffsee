@@ -66,3 +66,15 @@ test("collectDiff includes untracked files in unstaged patches", async () => {
     assert.match(diff.unstagedPatch, /new-file\.txt/);
   });
 });
+
+test("collectDiff normalizes tracked patch prefixes for Pierre diff parsing", async () => {
+  await withRepo(async (repo) => {
+    await git(repo, ["config", "diff.mnemonicPrefix", "true"]);
+
+    const status = await getRepoStatus(repo, "combined");
+    const diff = await collectDiff(status, "combined");
+
+    assert.match(diff.stagedPatch, /^diff --git a\/file\.txt b\/file\.txt/m);
+    assert.match(diff.unstagedPatch, /^diff --git a\/file\.txt b\/file\.txt/m);
+  });
+});

@@ -1,0 +1,35 @@
+src/server.ts
+  s_a9aaad4e8ea902::t_36df97cb0d365e 21,91-97,99-102,105-108
+  s_a9aaad4e8ea902::t_6d8de01ab0a90a 103-104
+tests/server.test.ts
+  s_a9aaad4e8ea902::t_4a94816146dadd 2,42-91
+src/cli.ts
+  s_10914d482f56fb::t_fd482bd6bc0b69 70
+  s_10914d482f56fb::t_39a7be9f06dc54 36-41
+tests/cli.test.ts
+  s_10914d482f56fb::t_f19cb3bfd56f1a 25-36
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.4.8",
+  "base_commit_sha": "1c99049aee3336445654298cc7dd7bb745374b89",
+  "prompts": {},
+  "sessions": {
+    "s_10914d482f56fb": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_1da188722ffe4BW0eGG1EeIqkF",
+        "model": "gpt-5.5"
+      },
+      "human_author": "bernoussama <oussama.bernou@outlook.com>"
+    },
+    "s_a9aaad4e8ea902": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_1da127efbffeDDZTcj2o2fDNRI",
+        "model": "gpt-5.5"
+      },
+      "human_author": "bernoussama <oussama.bernou@outlook.com>"
+    }
+  }
+}

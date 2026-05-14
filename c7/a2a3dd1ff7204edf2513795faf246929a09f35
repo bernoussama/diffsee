@@ -1,0 +1,21 @@
+src/view.ts
+  s_8591921a58fbbb::t_03d67e229fddec 67
+tests/view.test.ts
+  s_8591921a58fbbb::t_10225b30a45747 4,6-9
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.4.8",
+  "base_commit_sha": "c7a2a3dd1ff7204edf2513795faf246929a09f35",
+  "prompts": {},
+  "sessions": {
+    "s_8591921a58fbbb": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_1d9f02064ffe1uMbhUPoUNp7Z9",
+        "model": "gpt-5.5"
+      },
+      "human_author": "bernoussama <oussama.bernou@outlook.com>"
+    }
+  }
+}

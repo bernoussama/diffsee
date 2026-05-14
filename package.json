@@ -10,11 +10,8 @@
     "dist"
   ],
   "scripts": {
-    "build:css": "tsx scripts/build-styles.ts",
-    "pretest": "pnpm build:css",
     "test": "tsx --test tests/**/*.test.ts",
     "build": "tsx scripts/build.ts",
-    "pretypecheck": "pnpm build:css",
     "typecheck": "tsc --noEmit",
     "smoke": "pnpm build && node --check dist/cli.js"
   },
@@ -29,12 +26,11 @@
     "@pierre/diffs": "^1.1.22"
   },
   "devDependencies": {
-    "@tailwindcss/postcss": "^4.3.0",
+    "@tailwindcss/vite": "^4.3.0",
     "@types/node": "^25.7.0",
-    "esbuild": "^0.28.0",
-    "postcss": "^8.5.14",
     "tailwindcss": "^4.3.0",
     "tsx": "^4.21.0",
-    "typescript": "^6.0.3"
+    "typescript": "^6.0.3",
+    "vite": "^8.0.13"
   }
 }

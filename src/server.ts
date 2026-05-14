@@ -3,6 +3,7 @@ import { createServer, type ServerResponse } from "node:http";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
+
 import type { DiffResponse, RepoStatus } from "./git.js";
 import { defaultTheme, defaultViewMode, isTheme, isViewMode, renderApp, renderDiffPage, renderError } from "./view.js";
 
@@ -20,6 +21,17 @@ export type RunningServer = {
 
 const distDir = dirname(fileURLToPath(import.meta.url));
 const preferredAutoPort = 42069;
+
+async function readBuiltFile(fileName: string, sourceFallback?: string) {
+  try {
+    return await readFile(join(distDir, fileName));
+  } catch (error) {
+    if (!sourceFallback || !(error instanceof Error) || !("code" in error) || error.code !== "ENOENT") {
+      throw error;
+    }
+    return readFile(join(distDir, sourceFallback));
+  }
+}
 
 function sendJson(response: ServerResponse, statusCode: number, body: unknown) {
   response.writeHead(statusCode, { "content-type": "application/json; charset=utf-8" });
@@ -89,7 +101,7 @@ export async function startServer(options: ServerOptions): Promise<RunningServer
       }
 
       if (url.pathname === "/Inter.woff2") {
-        const font = await readFile(join(distDir, "Inter.woff2"));
+        const font = await readBuiltFile("Inter.woff2", "assets/fonts/Inter.woff2");
         sendFile(response, 200, font, "font/woff2");
         return;
       }

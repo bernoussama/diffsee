@@ -4,7 +4,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 import type { DiffResponse, RepoStatus } from "./git.js";
-import { defaultTheme, isTheme, renderApp, renderDiffPage, renderError } from "./view.js";
+import { defaultTheme, defaultViewMode, isTheme, isViewMode, renderApp, renderDiffPage, renderError } from "./view.js";
 
 export type ServerOptions = {
   host: string;
@@ -31,8 +31,8 @@ function sendText(response: ServerResponse, statusCode: number, body: string, co
   response.end(body);
 }
 
-async function htmlShell(diff: DiffResponse, theme: string | null) {
-  const rendered = await renderDiffPage(diff, isTheme(theme) ? theme : defaultTheme());
+async function htmlShell(diff: DiffResponse, theme: string | null, viewMode: string | null) {
+  const rendered = await renderDiffPage(diff, isTheme(theme) ? theme : defaultTheme(), isViewMode(viewMode) ? viewMode : defaultViewMode());
   return `<!doctype html>
 <html lang="en" data-theme="${rendered.theme}">
   <head>
@@ -51,6 +51,10 @@ function parseThemeHeader(header: string | undefined) {
   return header?.match(/(?:^|;\s*)diffsee-theme=([^;]+)/)?.[1] ?? null;
 }
 
+function parseViewModeHeader(header: string | undefined) {
+  return header?.match(/(?:^|;\s*)diffsee-view-mode=([^;]+)/)?.[1] ?? null;
+}
+
 export async function startServer(options: ServerOptions): Promise<RunningServer> {
   const server = createServer(async (request, response) => {
     const url = new URL(request.url ?? "/", `http://${options.host}`);
@@ -62,7 +66,7 @@ export async function startServer(options: ServerOptions): Promise<RunningServer
       }
 
       if (url.pathname === "/") {
-        sendText(response, 200, await htmlShell(await options.collectDiff(), parseThemeHeader(request.headers.cookie)), "text/html; charset=utf-8");
+        sendText(response, 200, await htmlShell(await options.collectDiff(), parseThemeHeader(request.headers.cookie), parseViewModeHeader(request.headers.cookie)), "text/html; charset=utf-8");
         return;
       }
 
@@ -80,7 +84,9 @@ export async function startServer(options: ServerOptions): Promise<RunningServer
       if (url.pathname === "/api/diff") {
         const requestedTheme = url.searchParams.get("theme");
         const theme = isTheme(requestedTheme) ? requestedTheme : defaultTheme();
-        sendJson(response, 200, await renderDiffPage(await options.collectDiff(), theme));
+        const requestedViewMode = url.searchParams.get("view");
+        const viewMode = isViewMode(requestedViewMode) ? requestedViewMode : defaultViewMode();
+        sendJson(response, 200, await renderDiffPage(await options.collectDiff(), theme, viewMode));
         return;
       }
 

@@ -1,6 +1,6 @@
 import { FileDiff } from "@pierre/diffs";
 
-import { defaultTheme, isTheme, renderApp, renderError, type RenderedDiffPage, type Theme } from "./view.js";
+import { defaultTheme, defaultViewMode, isTheme, isViewMode, renderApp, renderError, type RenderedDiffPage, type Theme, type ViewMode } from "./view.js";
 
 const app = document.querySelector<HTMLDivElement>("#app");
 if (!app) {
@@ -9,6 +9,7 @@ if (!app) {
 const root = app;
 
 let activeTheme: Theme = readTheme();
+let activeViewMode: ViewMode = readViewMode();
 
 function readTheme(): Theme {
   const storedTheme = localStorage.getItem("diffsee-theme");
@@ -18,12 +19,23 @@ function readTheme(): Theme {
 function setTheme(theme: Theme) {
   activeTheme = theme;
   document.documentElement.dataset.theme = theme;
-  localStorage.setItem("diffsee-theme", theme);
   document.cookie = `diffsee-theme=${theme}; Path=/; SameSite=Lax; Max-Age=31536000`;
+  localStorage.setItem("diffsee-theme", theme);
+}
+
+function readViewMode(): ViewMode {
+  const storedViewMode = localStorage.getItem("diffsee-view-mode");
+  return isViewMode(storedViewMode) ? storedViewMode : defaultViewMode();
+}
+
+function setViewMode(viewMode: ViewMode) {
+  activeViewMode = viewMode;
+  localStorage.setItem("diffsee-view-mode", viewMode);
+  document.cookie = `diffsee-view-mode=${viewMode}; Path=/; SameSite=Lax; Max-Age=31536000`;
 }
 
 async function fetchRenderedDiff() {
-  const response = await fetch(`/api/diff?theme=${encodeURIComponent(activeTheme)}`);
+  const response = await fetch(`/api/diff?theme=${encodeURIComponent(activeTheme)}&view=${encodeURIComponent(activeViewMode)}`);
   if (!response.ok) {
     const body = await response.text();
     throw new Error(body || `Request failed with ${response.status}`);
@@ -65,6 +77,16 @@ function bindChrome() {
       }
     });
   });
+
+  root.querySelectorAll<HTMLButtonElement>('[data-action="view"]').forEach((button) => {
+    button.addEventListener("click", () => {
+      const value = button.dataset.viewMode;
+      if (value && isViewMode(value)) {
+        setViewMode(value);
+        void render();
+      }
+    });
+  });
 }
 
 async function render() {
@@ -80,9 +102,10 @@ async function render() {
 }
 
 setTheme(activeTheme);
+setViewMode(activeViewMode);
 bindChrome();
 hydrateDiffs();
 
-if (document.documentElement.dataset.theme !== activeTheme) {
+if (document.documentElement.dataset.theme !== activeTheme || root.querySelector<HTMLElement>("[data-view-mode]")?.dataset.viewMode !== activeViewMode) {
   void render();
 }

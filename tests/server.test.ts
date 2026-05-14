@@ -38,6 +38,7 @@ test("server exposes html, status, and diff routes", async () => {
     const html = await fetch(`${server.url}/`);
     const apiStatus = await fetch(`${server.url}/api/status`).then((response) => response.json());
     const diff = await fetch(`${server.url}/api/diff`).then((response) => response.json());
+    const splitDiff = await fetch(`${server.url}/api/diff?view=split`).then((response) => response.json());
 
     assert.equal(html.status, 200);
     const htmlText = await html.text();
@@ -46,6 +47,8 @@ test("server exposes html, status, and diff routes", async () => {
     assert.deepEqual(apiStatus, status);
     assert.equal(diff.diff.stagedPatch, patch);
     assert.equal(diff.diff.unstagedPatch, "");
+    assert.equal(diff.viewMode, "stacked");
+    assert.equal(splitDiff.viewMode, "split");
     assert.equal(diff.sections[0].blocks.length, 1);
   } finally {
     await server.close();

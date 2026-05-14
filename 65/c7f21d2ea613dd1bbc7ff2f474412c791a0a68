@@ -1,0 +1,19 @@
+tests/git.test.ts
+  s_08b5c928d9850b::t_a24451e4f041ba 31
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.4.8",
+  "base_commit_sha": "65c7f21d2ea613dd1bbc7ff2f474412c791a0a68",
+  "prompts": {},
+  "sessions": {
+    "s_08b5c928d9850b": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_1dbf7c986ffernK7AFCTPN55B3",
+        "model": "gpt-5.5"
+      },
+      "human_author": "bernoussama <oussama.bernou@outlook.com>"
+    }
+  }
+}

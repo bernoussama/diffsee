@@ -1,0 +1,19 @@
+package.json
+  s_fe5a72365acf6d::t_3b22e5b7db0a01 4
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.4.8",
+  "base_commit_sha": "467ba7c9712d35cdaf103b100566d94543b03100",
+  "prompts": {},
+  "sessions": {
+    "s_fe5a72365acf6d": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_1dbe02808ffeNn6qRSa2uzxDtP",
+        "model": "gpt-5.5"
+      },
+      "human_author": "bernoussama <oussama.bernou@outlook.com>"
+    }
+  }
+}

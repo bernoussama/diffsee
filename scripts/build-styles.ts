@@ -1,22 +1,18 @@
-import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
-import { tmpdir } from "node:os";
-import { join } from "node:path";
-import { execFile } from "node:child_process";
-import { promisify } from "node:util";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
 
-const execFileAsync = promisify(execFile);
+import postcss from "postcss";
+import tailwindcss from "@tailwindcss/postcss";
 
 export async function buildStyles() {
-  const directory = await mkdtemp(join(tmpdir(), "diffsee-tailwind-"));
-  const output = join(directory, "styles.css");
+  await mkdir("dist", { recursive: true });
 
-  try {
-    await execFileAsync("pnpm", ["exec", "tailwindcss", "-i", "src/styles.css", "-o", output, "--minify"]);
-    const css = await readFile(output, "utf8");
-    await writeFile("src/generated/styles.ts", `export const css = ${JSON.stringify(css)};\n`);
-  } finally {
-    await rm(directory, { recursive: true, force: true });
-  }
+  const input = await readFile("src/styles.css", "utf8");
+  const result = await postcss([tailwindcss({ optimize: { minify: true } })]).process(input, {
+    from: "src/styles.css",
+    to: "dist/styles.css"
+  });
+
+  await writeFile("dist/styles.css", result.css);
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {

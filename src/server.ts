@@ -38,6 +38,7 @@ async function htmlShell(diff: DiffResponse, theme: string | null, viewMode: str
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="/styles.css" />
     <title>diffsee</title>
   </head>
   <body>
@@ -73,6 +74,12 @@ export async function startServer(options: ServerOptions): Promise<RunningServer
       if (url.pathname === "/client.js") {
         const client = await readFile(join(distDir, "client.js"), "utf8");
         sendText(response, 200, client, "text/javascript; charset=utf-8");
+        return;
+      }
+
+      if (url.pathname === "/styles.css") {
+        const stylesheet = await readFile(join(distDir, "styles.css"), "utf8");
+        sendText(response, 200, stylesheet, "text/css; charset=utf-8");
         return;
       }
 

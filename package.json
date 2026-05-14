@@ -29,9 +29,10 @@
     "@pierre/diffs": "^1.1.22"
   },
   "devDependencies": {
-    "@tailwindcss/cli": "^4.3.0",
+    "@tailwindcss/postcss": "^4.3.0",
     "@types/node": "^25.7.0",
     "esbuild": "^0.28.0",
+    "postcss": "^8.5.14",
     "tailwindcss": "^4.3.0",
     "tsx": "^4.21.0",
     "typescript": "^6.0.3"

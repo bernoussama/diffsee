@@ -1,7 +1,6 @@
 import { preloadPatchFile } from "@pierre/diffs/ssr";
 
 import type { DiffResponse } from "./git.js";
-import { css } from "./generated/styles.js";
 
 export const themes = [
   { id: "pierre-dark", label: "Pierre Dark", type: "dark" },
@@ -45,10 +44,6 @@ export function isViewMode(value: string | null): value is ViewMode {
 
 export function defaultViewMode(): ViewMode {
   return "stacked";
-}
-
-export function styles() {
-  return `<style>${css}</style>`;
 }
 
 const shellClass = "relative bg-background-stronger w-full min-h-screen flex flex-col";
@@ -126,8 +121,7 @@ export function renderApp(page: RenderedDiffPage) {
     .map((viewMode) => `<button class="${viewModeOptionClass(viewMode === page.viewMode)}" data-action="view" data-view-mode="${viewMode}" type="button" aria-pressed="${viewMode === page.viewMode}">${viewMode === "split" ? "Split" : "Stacked"}</button>`)
     .join("");
 
-  return `${styles()}
-    <main class="${shellClass}" data-view-mode="${page.viewMode}">
+  return `<main class="${shellClass}" data-view-mode="${page.viewMode}">
       <div class="h-12 px-6 py-2 flex items-center justify-between self-stretch bg-background-base border-b border-(--border-soft)">
         <h1 class="text-2xl">Diffsee</h1>
 <div>
@@ -153,7 +147,7 @@ export function renderApp(page: RenderedDiffPage) {
 }
 
 export function renderError(message: string) {
-  return `${styles()}<main class="${shellClass}"><div class="${errorClass}">${escapeHtml(message)}</div></main>`;
+  return `<main class="${shellClass}"><div class="${errorClass}">${escapeHtml(message)}</div></main>`;
 }
 
 function renderContent(sections: RenderedDiffSection[]) {

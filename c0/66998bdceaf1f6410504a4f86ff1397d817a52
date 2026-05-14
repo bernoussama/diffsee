@@ -1,0 +1,54 @@
+src/styles.css
+  s_02fce054c050ed::t_b42a084f373a16 21
+package.json
+  s_f90578d0d51e00::t_53ff3773781fb8 33-34
+  s_02fce054c050ed::t_5ce5111c4fc155 29
+tests/build.test.ts
+  s_a80b2e44c8de14::t_57e83b81cde621 26-28
+  s_a80b2e44c8de14::t_35a95540b60743 42
+  s_a80b2e44c8de14::t_9b793154bb2408 2-3,5,7,29-37,39-40,43-45
+  s_f90578d0d51e00::t_ec4389f8753c33 9-12,14-15
+  s_02fce054c050ed::t_5e07702c9be868 18-21,23-25
+src/server.ts
+  s_a80b2e44c8de14::t_5ec665965e1ffc 29
+  s_a80b2e44c8de14::t_eff35fcef2a8c7 25-28,30-35,104
+scripts/build.ts
+  s_f90578d0d51e00::t_4c4c384e651cbb 60-61
+  s_a80b2e44c8de14::t_2c93090e9b5761 28-44,46-47,54,57-58
+  s_f90578d0d51e00::t_81aa14df4b9fae 4,22-23
+  s_a80b2e44c8de14::t_9b793154bb2408 2-3,7-21,24,26-27,48-53,55-56,59,62,64-69
+vite.config.ts
+  s_02fce054c050ed::t_ae6a587d77a97d 1-6
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.4.8",
+  "base_commit_sha": "c066998bdceaf1f6410504a4f86ff1397d817a52",
+  "prompts": {},
+  "sessions": {
+    "s_02fce054c050ed": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_1d8e7c6f0fferu914kFxit8V6Q",
+        "model": "gpt-5.5"
+      },
+      "human_author": "bernoussama <oussama.bernou@outlook.com>"
+    },
+    "s_a80b2e44c8de14": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_1d8bb401bffeHJKnvoY5JpN4ah",
+        "model": "gpt-5.5"
+      },
+      "human_author": "bernoussama <oussama.bernou@outlook.com>"
+    },
+    "s_f90578d0d51e00": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_1d8f2527fffeTyqZTLJk204N7Z",
+        "model": "gpt-5.5"
+      },
+      "human_author": "bernoussama <oussama.bernou@outlook.com>"
+    }
+  }
+}

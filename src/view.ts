@@ -44,8 +44,8 @@ export function styles() {
     body { margin: 0; background: var(--page); color: var(--text); font-family: Geist, ui-sans-serif, system-ui, sans-serif; }
     button { font: inherit; }
     #app { min-height: 100vh; }
-    .shell { min-height: 100vh; padding: 22px 24px; }
-    .container { width: 100%; max-width: 100%; min-width: 0; margin: 0 auto; overflow: hidden; overflow-wrap: anywhere; }
+    .shell { min-height: 100vh; padding: 0 24px 22px 24px; }
+    .container { height: 48px; width: 100%; max-width: 100%; min-width: 0; margin: 0 auto; margin-bottom:8px; overflow: hidden; overflow-wrap: anywhere; }
     .shell-grid { max-width: 100%; margin: 0 auto; border-top: 1px solid var(--border-soft); padding-top: 50px; }
     .app-divider { height: 1px; background: var(--border-soft); }
     .theme-select { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
@@ -64,7 +64,7 @@ export function styles() {
     .section { overflow: hidden; background: var(--panel-strong); }
     .section + .section { border-top: 1px solid var(--border); }
     .section h2 { margin: 0; padding: 13px 17px; border-bottom: 1px solid var(--border-soft); color: var(--muted-strong); background: var(--panel-strong); font: 600 13px/16px Geist, ui-sans-serif, system-ui, sans-serif; }
-    .diff { overflow: auto; margin: 0; background: var(--panel-strong); border-top: 1px solid var(--border-soft); }
+    .diff { overflow: auto; margin: 0; background: var(--panel-strong); border-top: 1px solid var(--border-soft); --diffs-font-size: 14px; }
     .empty, .error { border: 1px solid var(--border); border-radius: 0 0 7px 7px; padding: 24px; background: var(--panel-strong); color: var(--muted); font: 400 17px/24px Geist, ui-sans-serif, system-ui, sans-serif; }
     .error { border-color: var(--danger); background: var(--danger-soft); color: var(--danger-text); white-space: pre-wrap; }
     @media (max-width: 760px) { .shell { padding: 14px 10px 0; } .shell-grid { padding-top: 28px; } .workspace-header { grid-template-columns: 1fr; align-items: start; } .workspace-actions { padding-bottom: 0; } .editor-toolbar { margin-left: 38%; } }
@@ -124,7 +124,7 @@ export function renderApp(page: RenderedDiffPage) {
   return `${styles()}
     <main class="shell">
       <div class="container">
-        <h1>Diffsee</h1>
+        <h1 style="font-size:24px">Diffsee</h1>
       </div>
       <div class="shell-grid">
         <select class="theme-select" data-action="theme" aria-label="Theme">${themeOptions}</select>

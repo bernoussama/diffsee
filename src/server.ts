@@ -4,7 +4,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 import type { DiffResponse, RepoStatus } from "./git.js";
-import { defaultTheme, isTheme, renderApp, renderDiffPage, styles, escapeHtml } from "./view.js";
+import { defaultTheme, isTheme, renderApp, renderDiffPage, renderError } from "./view.js";
 
 export type ServerOptions = {
   host: string;
@@ -88,7 +88,7 @@ export async function startServer(options: ServerOptions): Promise<RunningServer
     } catch (error) {
       const message = error instanceof Error ? error.message : String(error);
       if (url.pathname === "/") {
-        sendText(response, 500, `<!doctype html><html lang="en"><body><div id="app">${styles()}<main class="shell"><div class="error">${escapeHtml(message)}</div></main></div></body></html>`, "text/html; charset=utf-8");
+        sendText(response, 500, `<!doctype html><html lang="en"><body><div id="app">${renderError(message)}</div></body></html>`, "text/html; charset=utf-8");
         return;
       }
       sendJson(response, 500, { error: message });

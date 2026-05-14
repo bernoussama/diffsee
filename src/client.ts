@@ -1,6 +1,6 @@
 import { FileDiff } from "@pierre/diffs";
 
-import { defaultTheme, escapeHtml, isTheme, renderApp, styles, type RenderedDiffPage, type Theme } from "./view.js";
+import { defaultTheme, isTheme, renderApp, renderError, type RenderedDiffPage, type Theme } from "./view.js";
 
 const app = document.querySelector<HTMLDivElement>("#app");
 if (!app) {
@@ -48,7 +48,7 @@ function hydrateDiffs() {
 }
 
 function bindChrome() {
-  root.querySelector<HTMLSelectElement>(".theme-select")?.addEventListener("change", (event) => {
+  root.querySelector<HTMLSelectElement>('[data-action="theme-select"]')?.addEventListener("change", (event) => {
     const value = (event.currentTarget as HTMLSelectElement | null)?.value;
     if (value && isTheme(value)) {
       setTheme(value);
@@ -75,7 +75,7 @@ async function render() {
     hydrateDiffs();
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);
-    root.innerHTML = `${styles()}<main class="shell"><div class="error">${escapeHtml(message)}</div></main>`;
+    root.innerHTML = renderError(message);
   }
 }
 

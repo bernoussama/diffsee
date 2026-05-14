@@ -1,10 +1,30 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { styles } from "../src/view.js";
+import { renderApp, styles, type RenderedDiffPage } from "../src/view.js";
 
 test("diff renderer uses a 14px code font", () => {
-  const diffRule = styles().match(/\.diff \{ (?<rule>[^}]+) \}/)?.groups?.rule ?? "";
+  assert.match(styles(), /--diffs-font-size:\s*14px/);
+});
 
-  assert.match(diffRule, /--diffs-font-size: 14px/);
+test("app shell allows document scrolling", () => {
+  const page: RenderedDiffPage = {
+    diff: {
+      mode: "combined",
+      repoRoot: "/tmp/repo",
+      branch: "main",
+      stagedPatch: "",
+      unstagedPatch: ""
+    },
+    theme: "pierre-dark",
+    sections: []
+  };
+
+  const html = renderApp(page);
+  const shellClass = html.match(/<main class="([^"]*)">/)?.[1] ?? "";
+
+  assert.match(shellClass, /(?:^|\s)min-h-screen(?:\s|$)/);
+  assert.doesNotMatch(shellClass, /(?:^|\s)h-screen(?:\s|$)/);
+  assert.doesNotMatch(shellClass, /(?:^|\s)overflow-hidden(?:\s|$)/);
+  assert.doesNotMatch(styles(), /\.shell\s*\{/);
 });

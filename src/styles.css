@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+@source "./view.ts";
+@source "./client.ts";
+@source "./server.ts";
+
+@layer base {
+  :root {
+    color-scheme: dark;
+    --page: #050505;
+    --text: #eeeeee;
+    --muted: #a5a5a5;
+    --muted-strong: #cfcfcf;
+    --panel: #181818;
+    --panel-strong: #020202;
+    --panel-soft: #242424;
+    --border: #2a2a2a;
+    --border-soft: #1f1f1f;
+    --active: #2698ff;
+    --button: #101010;
+    --danger: #ff4d5a;
+    --danger-soft: rgba(255, 77, 90, 0.24);
+    --danger-text: #ffd0d0;
+  }
+
+  :root[data-theme="pierre-light"] {
+    color-scheme: light;
+    --page: #f8f8f6;
+    --text: #161616;
+    --muted: #656565;
+    --muted-strong: #343434;
+    --panel: #ffffff;
+    --panel-strong: #fbfaf8;
+    --panel-soft: #eeeeeb;
+    --border: #d8d8d2;
+    --border-soft: #e9e7e1;
+    --active: #0969da;
+    --button: #f2f2ee;
+    --danger: #c01c28;
+    --danger-soft: rgba(192, 28, 40, 0.12);
+    --danger-text: #8a121b;
+  }
+
+  body {
+    @apply m-0 bg-[var(--page)] font-sans text-[var(--text)];
+  }
+
+  button {
+    font: inherit;
+  }
+
+  #app {
+    @apply min-h-screen;
+  }
+}
+
+@layer components {
+  .diff {
+    --diffs-font-size: 14px;
+  }
+}

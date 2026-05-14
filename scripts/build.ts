@@ -1,6 +1,10 @@
 import { chmod } from "node:fs/promises";
 import { build } from "esbuild";
 
+import { buildStyles } from "./build-styles.js";
+
+await buildStyles();
+
 await build({
   entryPoints: ["src/cli.ts"],
   outfile: "dist/cli.js",

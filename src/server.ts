@@ -31,6 +31,11 @@ function sendText(response: ServerResponse, statusCode: number, body: string, co
   response.end(body);
 }
 
+function sendFile(response: ServerResponse, statusCode: number, body: Buffer, contentType: string) {
+  response.writeHead(statusCode, { "content-type": contentType });
+  response.end(body);
+}
+
 async function htmlShell(diff: DiffResponse, theme: string | null, viewMode: string | null) {
   const rendered = await renderDiffPage(diff, isTheme(theme) ? theme : defaultTheme(), isViewMode(viewMode) ? viewMode : defaultViewMode());
   return `<!doctype html>
@@ -80,6 +85,12 @@ export async function startServer(options: ServerOptions): Promise<RunningServer
       if (url.pathname === "/styles.css") {
         const stylesheet = await readFile(join(distDir, "styles.css"), "utf8");
         sendText(response, 200, stylesheet, "text/css; charset=utf-8");
+        return;
+      }
+
+      if (url.pathname === "/Inter.woff2") {
+        const font = await readFile(join(distDir, "Inter.woff2"));
+        sendFile(response, 200, font, "font/woff2");
         return;
       }
 

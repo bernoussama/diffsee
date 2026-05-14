@@ -1,4 +1,4 @@
-import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { copyFile, mkdir, readFile, writeFile } from "node:fs/promises";
 
 import postcss from "postcss";
 import tailwindcss from "@tailwindcss/postcss";
@@ -13,6 +13,7 @@ export async function buildStyles() {
   });
 
   await writeFile("dist/styles.css", result.css);
+  await copyFile("src/Inter.woff2", "dist/Inter.woff2");
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {

@@ -37,6 +37,7 @@ test("server exposes html, status, and diff routes", async () => {
   try {
     const html = await fetch(`${server.url}/`);
     const stylesheet = await fetch(`${server.url}/styles.css`);
+    const font = await fetch(`${server.url}/Inter.woff2`);
     const apiStatus = await fetch(`${server.url}/api/status`).then((response) => response.json());
     const diff = await fetch(`${server.url}/api/diff`).then((response) => response.json());
     const splitDiff = await fetch(`${server.url}/api/diff?view=split`).then((response) => response.json());
@@ -49,6 +50,9 @@ test("server exposes html, status, and diff routes", async () => {
     assert.equal(stylesheet.status, 200);
     assert.match(stylesheet.headers.get("content-type") ?? "", /text\/css/);
     assert.match(await stylesheet.text(), /--diffs-font-size:\s*14px/);
+    assert.equal(font.status, 200);
+    assert.match(font.headers.get("content-type") ?? "", /font\/woff2/);
+    assert.ok((await font.arrayBuffer()).byteLength > 0);
     assert.deepEqual(apiStatus, status);
     assert.equal(diff.diff.stagedPatch, patch);
     assert.equal(diff.diff.unstagedPatch, "");

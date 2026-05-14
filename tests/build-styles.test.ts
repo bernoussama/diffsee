@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { readFile } from "node:fs/promises";
+import { readFile, stat } from "node:fs/promises";
 import { test } from "node:test";
 
 import { buildStyles } from "../scripts/build-styles.js";
@@ -16,6 +16,13 @@ test("buildStyles compiles Tailwind CSS with PostCSS", async () => {
 
   const css = await readFile("dist/styles.css", "utf8");
 
+  assert.match(css, /@font-face\{font-family:Inter/);
+  assert.match(css, /src:url\(\.\/Inter\.woff2\)/);
+  assert.match(css, /--font-sans:"Inter"/);
+  assert.match(css, /body\{[^}]*font-family:var\(--font-sans\)/);
   assert.match(css, /--diffs-font-size:\s*14px/);
   assert.match(css, /\.min-h-screen/);
+
+  const font = await stat("dist/Inter.woff2");
+  assert.ok(font.size > 0);
 });

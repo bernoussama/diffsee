@@ -104,7 +104,7 @@ export function renderApp(page: RenderedDiffPage) {
 
   return `${styles()}
     <main class="${shellClass}">
-      <div class="h-12 px-6 py-2 flex items-center justify-between self-stretch bg-background-base border-b border-border-weak-base">
+      <div class="h-12 px-6 py-2 flex items-center justify-between self-stretch bg-background-base border-b border-(--border-soft)">
         <h1 class="text-2xl">Diffsee</h1>
       </div>
       <div class="pb-6 px-6 max-w-full border-t border-(--border-soft) pt-12.5 max-[760px]:pt-7">
